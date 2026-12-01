@@ -230,7 +230,7 @@
 				<Variable Class="PlainVariable">
 					<Id>1791530507787</Id>
 					<Name><![CDATA[current_excel_row]]></Name>
-					<X>-300</X><Y>175</Y>
+					<X>-320</X><Y>215</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -260,13 +260,13 @@
 				<Variable Class="PlainVariable">
 					<Id>1796135859500</Id>
 					<Name><![CDATA[current_excel_row_people]]></Name>
-					<X>-300</X><Y>200</Y>
+					<X>-320</X><Y>240</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
 					<ShowLabel>true</ShowLabel>
 					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
-						<Type><![CDATA[double]]></Type>        
+						<Type><![CDATA[int]]></Type>        
 						<InitialValue Class="CodeValue">
 							<Code><![CDATA[excel_logs.getLastRowNum(2) + 2;]]></Code>
 						</InitialValue>
@@ -285,7 +285,7 @@
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[EvaluationQueue.QueueLength]]></Code>
+							<Code><![CDATA[EvaluationQueue.QueueTime]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1793195863269</Id>
@@ -473,8 +473,8 @@
 				</Variable>
 				<Variable Class="CollectionVariable">
 					<Id>1791532348283</Id>
-					<Name><![CDATA[excel_headers]]></Name>
-					<X>-300</X><Y>145</Y>
+					<Name><![CDATA[excel_general_headers]]></Name>
+					<X>-320</X><Y>140</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -517,6 +517,47 @@
     "secondQueueTimeMean", // на входе 2
     "gikpassQueueTimeMean", //на ГИКпасс
     "schorsaQueueTimeMean", // на Щорса
+}]]></Code>
+						</CollectionInitializer>
+					</Properties>
+
+				</Variable>
+				<Variable Class="CollectionVariable">
+					<Id>1796142389117</Id>
+					<Name><![CDATA[excel_participants_headers]]></Name>
+					<X>-320</X><Y>170</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" AccessType="public" StaticVariable="false">
+						<CollectionClass><![CDATA[ArrayList]]></CollectionClass>
+						<ElementClass><![CDATA[String]]></ElementClass>
+						<ValueElementClass><![CDATA[String]]></ValueElementClass>
+						<CollectionInitializer Class="CodeValue">
+							<Code><![CDATA[{
+"run_ID",
+ //стратегия выбора очереди: по времени, по длине 
+ //или стратегии нет и агент очередь не меняет
+"strategy",
+"acceptable_queue_length",
+"min_wait_time",
+"queue_size_ratio",
+
+"agent_ID",
+"agent_type",
+
+"first_queue",
+"time_spend_queue1",
+"mean_length_queue1",
+"mean_time_queue1",
+
+"change_reason",
+
+"next_queue",
+"time_spend_queue2",
+"mean_length_queue2",
+"mean_time_queue2",
 }]]></Code>
 						</CollectionInitializer>
 					</Properties>
@@ -1182,7 +1223,7 @@
 				<Event>
 					<Id>1791529114893</Id>
 					<Name><![CDATA[excel_write]]></Name>
-					<X>-300</X><Y>50</Y>
+					<X>-320</X><Y>50</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1247,9 +1288,9 @@ Object[] values = {
 };
 
 //проверяем кол-во столбцов и заголовков
-if (values.length == excel_headers.size()){
+if (values.length == excel_general_headers.size()){
     //заполняем столбцы Excel
-	for (int i = 0; i < excel_headers.size(); i++) {
+	for (int i = 0; i < excel_general_headers.size(); i++) {
 	    // Записываем значение в i-й столбец на первом листе
 	    excel_logs.setCellValue(values[i].toString(), 1, current_excel_row, i+1);
 	}
@@ -1263,7 +1304,7 @@ else{
 				<Event>
 					<Id>1791532239603</Id>
 					<Name><![CDATA[fill_excel_headers]]></Name>
-					<X>-300</X><Y>20</Y>
+					<X>-320</X><Y>20</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1292,9 +1333,16 @@ else{
 					</Properties>
 					<Action><![CDATA[//если файл пустой, заполняем заголовки
 if (excel_logs.getLastRowNum("all_runs") <= excel_logs.getFirstRowNum("all_runs")){
-	for (int i = 0; i < excel_headers.size(); i++) {
+	for (int i = 0; i < excel_general_headers.size(); i++) {
 		 // Записываем заголовок в i-й столбец на первом листе
-		 excel_logs.setCellValue(excel_headers.get(i), 1, 1, i+1);
+		 excel_logs.setCellValue(excel_general_headers.get(i), 1, 1, i+1);
+		}
+}
+//если файл пустой, заполняем заголовки
+if (excel_logs.getLastRowNum("participants") <= excel_logs.getFirstRowNum("participants")){
+	for (int i = 0; i < excel_participants_headers.size(); i++) {
+		 // Записываем заголовок в i-й столбец на втором листе
+		 excel_logs.setCellValue(excel_participants_headers.get(i), 2, 1, i+1);
 		}
 }
 ]]></Action>
@@ -1302,7 +1350,7 @@ if (excel_logs.getLastRowNum("all_runs") <= excel_logs.getFirstRowNum("all_runs"
 				<Event>
 					<Id>1794053018965</Id>
 					<Name><![CDATA[update_frequency]]></Name>
-					<X>-300</X><Y>80</Y>
+					<X>-320</X><Y>80</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1420,7 +1468,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<TableFunction AccessType="public" StaticFunction="false">
 					<Id>1794052699924</Id>
 					<Name><![CDATA[arrival_frequency]]></Name>
-					<X>-300</X><Y>230</Y>
+					<X>-320</X><Y>270</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1462,7 +1510,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<ExcelFile>
 					<Id>1791529525374</Id>
 					<Name><![CDATA[excel_logs]]></Name>
-					<X>-300</X><Y>115</Y>
+					<X>-320</X><Y>115</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2326,7 +2374,6 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь main на " + agent.next_entrance_type);
 	agent.moveToInTime(secondWait, WalkTimeMainSecond); 
 	changed_queue_count++;
 	}]]></Code>
@@ -2336,7 +2383,6 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь main на " + agent.next_entrance_type);
 	agent.moveToInTime(thirdWait, WalkTimeMainThird);
 	changed_queue_count++;
 	}]]></Code>
@@ -2461,7 +2507,6 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь second на " + agent.next_entrance_type);
 	agent.moveToInTime(mainWait, WalkTimeMainSecond);
 	changed_queue_count++;
 }]]></Code>
@@ -2471,7 +2516,6 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь second на " + agent.next_entrance_type);
 	agent.moveToInTime(thirdWait,WalkTimeSecondThird);
 	changed_queue_count++;
 }]]></Code>
@@ -2596,7 +2640,6 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь third на " + agent.next_entrance_type);
 	agent.moveToInTime(secondWait, WalkTimeSecondThird);
 	changed_queue_count++;
 }]]></Code>
@@ -2606,7 +2649,6 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь third на " + agent.next_entrance_type);
 	agent.moveToInTime(mainWait, WalkTimeMainThird);
 	changed_queue_count++;
 }]]></Code>
@@ -5786,7 +5828,7 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 				<Variable Class="PlainVariable">
 					<Id>1796136075026</Id>
 					<Name><![CDATA[first_entrance_type]]></Name>
-					<X>20</X><Y>130</Y>
+					<X>20</X><Y>200</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5801,7 +5843,7 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 				<Variable Class="PlainVariable">
 					<Id>1796136292700</Id>
 					<Name><![CDATA[time_in_queue1]]></Name>
-					<X>20</X><Y>160</Y>
+					<X>20</X><Y>230</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5816,7 +5858,7 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 				<Variable Class="PlainVariable">
 					<Id>1796136389798</Id>
 					<Name><![CDATA[time_in_queue2]]></Name>
-					<X>20</X><Y>190</Y>
+					<X>20</X><Y>260</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5829,9 +5871,48 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 					</Properties>
 				</Variable>
 				<Variable Class="PlainVariable">
-					<Id>1796136697850</Id>
-					<Name><![CDATA[time_in_system]]></Name>
-					<X>20</X><Y>220</Y>
+					<Id>1796139653068</Id>
+					<Name><![CDATA[change_queue_reason]]></Name>
+					<X>340</X><Y>200</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796139854533</Id>
+					<Name><![CDATA[mean_length_queue1]]></Name>
+					<X>180</X><Y>230</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796139886648</Id>
+					<Name><![CDATA[mean_length_queue2]]></Name>
+					<X>180</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796140009641</Id>
+					<Name><![CDATA[mean_time_queue1]]></Name>
+					<X>340</X><Y>230</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -5839,7 +5920,22 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
 						<Type><![CDATA[double]]></Type>        
 						<InitialValue Class="CodeValue">
-							<Code><![CDATA[0.0]]></Code>
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796140054346</Id>
+					<Name><![CDATA[mean_time_queue2]]></Name>
+					<X>340</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
 						</InitialValue>
 					</Properties>
 				</Variable>
@@ -6030,6 +6126,49 @@ agent.first_entrance_type = EntranceType.Third;]]></Code>
 					</Font>
 					<Alignment>LEFT</Alignment>
 				</Text>
+				<Text>
+					<Id>1796140072868</Id>
+					<Name><![CDATA[text1]]></Name>
+					<X>20</X><Y>150</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[Переменные для логирования поведения агента]]></Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>18</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+				<Rectangle>
+					<Id>1796140113133</Id>
+					<Name><![CDATA[rectangle]]></Name>
+					<X>10</X><Y>140</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<ZHeight>10</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>470</Width>
+					<Height>160</Height>
+					<Rotation>0.0</Rotation>
+					<FillColor/>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
 			</Presentation>
 
 				</Level>
@@ -6773,10 +6912,12 @@ if (type == EntranceType.MainEntrance){
 	if(main_length > main.AcceptableQueueLength && second_length <= main.AcceptableQueueLength
 	&& main_length / second_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Second;
+		participant.change_queue_reason = "короче очередь";
 	}	
 	if(main_length > main.AcceptableQueueLength && third_length <= main.AcceptableQueueLength
 	&& main_length / third_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Third;
+		participant.change_queue_reason = "короче очередь";
 	}	
 }
 //если стоим у второго:
@@ -6784,10 +6925,12 @@ else if (type == EntranceType.Second){
 	if(second_length > main.AcceptableQueueLength && main_length <= main.AcceptableQueueLength 
 	&& second_length / main_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		participant.change_queue_reason = "короче очередь";
 	}	
 	if(second_length > main.AcceptableQueueLength && third_length <= main.AcceptableQueueLength
 	&& second_length / third_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Third;
+		participant.change_queue_reason = "короче очередь";
 	}	
 }
 //если стоим у третьего:
@@ -6795,10 +6938,12 @@ else if (type == EntranceType.Third){
 	if(third_length > main.AcceptableQueueLength && main_length <= main.AcceptableQueueLength 
 	&& third_length / main_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		participant.change_queue_reason = "короче очередь";
 	}	
 	if(third_length > main.AcceptableQueueLength && second_length <= main.AcceptableQueueLength
 	&& third_length / main_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Second;
+		participant.change_queue_reason = "короче очередь";
 	}	
 }
 return participant.next_entrance_type != EntranceType.Default;]]></Body>
@@ -6824,7 +6969,7 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 					<Body><![CDATA[//допустимая разница между временем ожидания
 //в текущей очереди и временем ожидания в очереди
 //у другого входа плюс время на путь до другого входа
-var epsilon = 10.0; //в минутах
+var epsilon = 7.0; //в минутах
 
 //время ходьбы между входами в минутах
 //если walk_matters = true, то это значение учитывается
@@ -6858,27 +7003,51 @@ var third_to_second_profit = time - (second_third_walk_time + second_time);//н�
 if (type == EntranceType.MainEntrance){  
 	if(main_to_second_profit > epsilon && main_to_second_profit > main_to_third_profit){
 		participant.next_entrance_type = EntranceType.Second;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_second_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 	if(main_to_third_profit > epsilon && main_to_third_profit >= main_to_second_profit){
 		participant.next_entrance_type = EntranceType.Third;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 }
 //если стоим у второго:
 else if (type == EntranceType.Second){  
 	if(second_to_main_profit > epsilon && second_to_main_profit > second_to_third_profit ){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_second_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 	if(second_to_third_profit > epsilon && second_to_third_profit >= second_to_main_profit){
 		participant.next_entrance_type = EntranceType.Third;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", second_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 }
 //если стоим у третьего:
 else if (type == EntranceType.Third){  
 	if(third_to_main_profit > epsilon && third_to_main_profit > third_to_second_profit ){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 	if(third_to_second_profit > epsilon && third_to_second_profit  >= third_to_main_profit){
 		participant.next_entrance_type = EntranceType.Second;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", second_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 }
 return participant.next_entrance_type != EntranceType.Default;]]></Body>
@@ -6897,7 +7066,7 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 						<Name><![CDATA[agent]]></Name>
 						<Type><![CDATA[Participant]]></Type>
 					</Parameter>
-					<Body><![CDATA[if((!agent.is_changed_queue && agent.changed_queue_times == 0) &&
+					<Body><![CDATA[if((!agent.is_changed_queue) &&
 (
    ((main.StrategyQueueChoice == EvaluationQueue.QueueTime 
    || main.StrategyQueueChoice == EvaluationQueue.QueueTimeWithWalk)
@@ -6926,45 +7095,42 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 						<Name><![CDATA[agent]]></Name>
 						<Type><![CDATA[Participant]]></Type>
 					</Parameter>
-					<Body><![CDATA[string[] headers = {
-"run_ID",
-"agent_ID",
-"type",
-"first_queue",
-"time_spend_queue1",
-"next_queue",
-"time_spend_queue2",
-"change_reason",
-"total_time_spend"
-}
-
-var total_time_in_system = agent.time_in_system + generalTMEnd.getDuration;
-
-
-//значения для всех столбцов
+					<Body><![CDATA[//значения для всех столбцов
 Object[] values = {
     //дата и время прогона
 	new Date(),
+	main.StrategyQueueChoice.name(),
+	main.AcceptableQueueLength,
+	main.MinWaitTime,
+	main.QueueSizeRatio,
+	
 	agent.getId(),
-	agent.type,
-	agent.first_entrance_type,
+	agent.type.name(),
+	//данные очереди 1
+	agent.first_entrance_type.name(),
 	agent.time_in_queue1,
-	agent.next_entrance_type,
+	agent.mean_length_queue1,
+	agent.mean_time_queue1,
+	
+	agent.change_queue_reason,
+	
+	//данные очереди 2 (если агент ее менял)
+	agent.next_entrance_type.name(),
 	agent.time_in_queue2,
-	"хз",
-	total_time_in_system
-
+	agent.mean_length_queue1,
+	agent.mean_time_queue1,
 };
 
+var headers_length = main.excel_participants_headers.size();
+
 //проверяем кол-во столбцов и заголовков
-if (values.length == headers.size()){
+if (values.length == headers_length){
     //заполняем столбцы Excel
-	for (int i = 0; i < headers.size(); i++) {
+	for (int i = 0; i < headers_length; i++) {
 	    // Записываем значение в i-й столбец на втором листе
-	    main.excel_logs.setCellValue(values[i].toString(), 2, current_excel_row_people, i+1);
+	    main.excel_logs.setCellValue(values[i].toString(), 2, main.current_excel_row_people, i+1);
 	}
-	current_excel_row_people++; //увеличиваем номер строки для следующей записи
-    excel_logs.writeFile(); // сохраняем все изменения
+	main.current_excel_row_people++; //увеличиваем номер строки для следующей записи
 }
 else{
 	traceln("Невозможно записать файл статистики, кол-во заголовков и значений разное!");
@@ -7947,7 +8113,15 @@ else{
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[check_if_leave(agent);]]></Code>
+								<Code><![CDATA[if(agent.changed_queue_times == 0){
+	check_if_leave(agent);
+	agent.mean_length_queue1 = self.statsSize.mean();
+	agent.mean_time_queue1 = queueTMEnd.distribution.mean();
+}
+else{
+	agent.mean_length_queue2 = self.statsSize.mean();
+	agent.mean_time_queue2 = queueTMEnd.distribution.mean();
+}]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -8183,9 +8357,9 @@ else{
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.changed_queue_times == 0) 	
-	agent.timeInQueue1 = queueTMEnd.getDuration(agent);
+	agent.time_in_queue1 = queueTMEnd.distribution.mean();
 else
-	agent.timeInQueue2 = queueTMEnd.getDuration(agent);]]></Code>
+	agent.time_in_queue2 = queueTMEnd.distribution.mean();]]></Code>
 							</Value>
 						</Parameter>
 					</Parameters>
