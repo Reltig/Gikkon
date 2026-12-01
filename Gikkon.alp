@@ -257,6 +257,21 @@
 						</InitialValue>
 					</Properties>
 				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796135859500</Id>
+					<Name><![CDATA[current_excel_row_people]]></Name>
+					<X>-300</X><Y>200</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[excel_logs.getLastRowNum(2) + 2;]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
 				<Variable Class="Parameter">
 					<Id>1793195863271</Id>
 					<Name><![CDATA[StrategyQueueChoice]]></Name>
@@ -1405,7 +1420,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<TableFunction AccessType="public" StaticFunction="false">
 					<Id>1794052699924</Id>
 					<Name><![CDATA[arrival_frequency]]></Name>
-					<X>-300</X><Y>200</Y>
+					<X>-300</X><Y>230</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1789,25 +1804,29 @@ return triangular( 40, 80, 120);]]></Body>
 						<Parameter>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[main_people_count+=1]]></Code>
+								<Code><![CDATA[main_people_count+=1;
+agent.first_entrance_type = EntranceType.MainEntrance;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[second_people_count+=1]]></Code>
+								<Code><![CDATA[second_people_count+=1;
+agent.first_entrance_type = EntranceType.Second;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit3]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[pass_people_count+=1]]></Code>
+								<Code><![CDATA[pass_people_count+=1;
+agent.first_entrance_type = EntranceType.Pass;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit4]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[third_people_count+=1]]></Code>
+								<Code><![CDATA[third_people_count+=1;
+agent.first_entrance_type = EntranceType.Third;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -5764,6 +5783,66 @@ return triangular( 40, 80, 120);]]></Body>
 						</InitialValue>
 					</Properties>
 				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796136075026</Id>
+					<Name><![CDATA[first_entrance_type]]></Name>
+					<X>20</X><Y>130</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[EntranceType]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[EntranceType.Default]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796136292700</Id>
+					<Name><![CDATA[time_in_queue1]]></Name>
+					<X>20</X><Y>160</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796136389798</Id>
+					<Name><![CDATA[time_in_queue2]]></Name>
+					<X>20</X><Y>190</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796136697850</Id>
+					<Name><![CDATA[time_in_system]]></Name>
+					<X>20</X><Y>220</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0.0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
 				<Variable Class="Parameter">
 					<Id>1792668358738</Id>
 					<Name><![CDATA[type]]></Name>
@@ -6833,6 +6912,64 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 	agent.changed_queue_times += 1;
 }]]></Body>
 				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796135404904</Id>
+					<Name><![CDATA[write_logs]]></Name>
+					<X>30</X><Y>340</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Parameter>
+						<Name><![CDATA[agent]]></Name>
+						<Type><![CDATA[Participant]]></Type>
+					</Parameter>
+					<Body><![CDATA[string[] headers = {
+"run_ID",
+"agent_ID",
+"type",
+"first_queue",
+"time_spend_queue1",
+"next_queue",
+"time_spend_queue2",
+"change_reason",
+"total_time_spend"
+}
+
+var total_time_in_system = agent.time_in_system + generalTMEnd.getDuration;
+
+
+//значения для всех столбцов
+Object[] values = {
+    //дата и время прогона
+	new Date(),
+	agent.getId(),
+	agent.type,
+	agent.first_entrance_type,
+	agent.time_in_queue1,
+	agent.next_entrance_type,
+	agent.time_in_queue2,
+	"хз",
+	total_time_in_system
+
+};
+
+//проверяем кол-во столбцов и заголовков
+if (values.length == headers.size()){
+    //заполняем столбцы Excel
+	for (int i = 0; i < headers.size(); i++) {
+	    // Записываем значение в i-й столбец на втором листе
+	    main.excel_logs.setCellValue(values[i].toString(), 2, current_excel_row_people, i+1);
+	}
+	current_excel_row_people++; //увеличиваем номер строки для следующей записи
+    excel_logs.writeFile(); // сохраняем все изменения
+}
+else{
+	traceln("Невозможно записать файл статистики, кол-во заголовков и значений разное!");
+}]]></Body>
+				</Function>
 			</Functions>
 			<AnalysisData>
     			<HistogramData>
@@ -7619,6 +7756,9 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[write_logs(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onWrapUpTerminated]]></Name>
@@ -8041,6 +8181,12 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (agent.changed_queue_times == 0) 	
+	agent.timeInQueue1 = queueTMEnd.getDuration(agent);
+else
+	agent.timeInQueue2 = queueTMEnd.getDuration(agent);]]></Code>
+							</Value>
 						</Parameter>
 					</Parameters>
 					<ReplicationFlag>false</ReplicationFlag>
