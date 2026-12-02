@@ -63,6 +63,10 @@
 				<Id>1793643047321</Id>
 				<Name><![CDATA[QueueTimeWithWalk]]></Name>
 			</Option>
+			<Option>
+				<Id>1796070073891</Id>
+				<Name><![CDATA[None]]></Name>
+			</Option>
 		</OptionList>
 	</OptionLists>
 	<Folders>
@@ -226,7 +230,7 @@
 				<Variable Class="PlainVariable">
 					<Id>1791530507787</Id>
 					<Name><![CDATA[current_excel_row]]></Name>
-					<X>-300</X><Y>175</Y>
+					<X>-320</X><Y>215</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -253,6 +257,21 @@
 						</InitialValue>
 					</Properties>
 				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796135859500</Id>
+					<Name><![CDATA[current_excel_row_people]]></Name>
+					<X>-320</X><Y>240</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[int]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[excel_logs.getLastRowNum(2) + 2;]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
 				<Variable Class="Parameter">
 					<Id>1793195863271</Id>
 					<Name><![CDATA[StrategyQueueChoice]]></Name>
@@ -266,7 +285,7 @@
 						<UnitType><![CDATA[NONE]]></UnitType>
 						<SdArray>false</SdArray>
 						<DefaultValue Class="CodeValue">
-							<Code><![CDATA[EvaluationQueue.QueueLength]]></Code>
+							<Code><![CDATA[EvaluationQueue.QueueTime]]></Code>
 						</DefaultValue>
 						<ParameterEditor>
 							<Id>1793195863269</Id>
@@ -427,10 +446,35 @@
 						</ParameterEditor>
 					</Properties>                 
 				</Variable>
+				<Variable Class="Parameter">
+					<Id>1796070760430</Id>
+					<Name><![CDATA[MinWaitTime]]></Name>
+					<Description><![CDATA[минимально допустимое время ожидания ]]></Description>
+					<X>-210</X><Y>640</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" ModificatorType="STATIC">
+						<Type><![CDATA[double]]></Type>
+						<UnitType><![CDATA[NONE]]></UnitType>
+						<SdArray>false</SdArray>
+						<DefaultValue Class="CodeValue">
+							<Code><![CDATA[5.0]]></Code>
+						</DefaultValue>
+						<ParameterEditor>
+							<Id>1796070760428</Id>
+							<EditorContolType>TEXT_BOX</EditorContolType>
+							<MinSliderValue><![CDATA[0]]></MinSliderValue>
+							<MaxSliderValue><![CDATA[100]]></MaxSliderValue>
+							<DelimeterType>NO_DELIMETER</DelimeterType>
+						</ParameterEditor>
+					</Properties>                 
+				</Variable>
 				<Variable Class="CollectionVariable">
 					<Id>1791532348283</Id>
-					<Name><![CDATA[excel_headers]]></Name>
-					<X>-300</X><Y>145</Y>
+					<Name><![CDATA[excel_general_headers]]></Name>
+					<X>-320</X><Y>140</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -478,12 +522,53 @@
 					</Properties>
 
 				</Variable>
+				<Variable Class="CollectionVariable">
+					<Id>1796142389117</Id>
+					<Name><![CDATA[excel_participants_headers]]></Name>
+					<X>-320</X><Y>170</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" AccessType="public" StaticVariable="false">
+						<CollectionClass><![CDATA[ArrayList]]></CollectionClass>
+						<ElementClass><![CDATA[String]]></ElementClass>
+						<ValueElementClass><![CDATA[String]]></ValueElementClass>
+						<CollectionInitializer Class="CodeValue">
+							<Code><![CDATA[{
+"run_ID",
+ //стратегия выбора очереди: по времени, по длине 
+ //или стратегии нет и агент очередь не меняет
+"strategy",
+"acceptable_queue_length",
+"min_wait_time",
+"queue_size_ratio",
+
+"agent_ID",
+"agent_type",
+
+"first_queue",
+"time_spend_queue1",
+"mean_length_queue1",
+"mean_time_queue1",
+
+"change_reason",
+
+"next_queue",
+"time_spend_queue2",
+"mean_length_queue2",
+"mean_time_queue2",
+}]]></Code>
+						</CollectionInitializer>
+					</Properties>
+
+				</Variable>
 			</Variables>
 			<Connectors>
 				<Connector>
 					<Id>1791445631715</Id>
 					<Name><![CDATA[connector9]]></Name>
-					<X>125</X><Y>90</Y>
+					<X>90</X><Y>90</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -510,42 +595,7 @@
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-85</X><Y>0</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1792059836293</Id>
-					<Name><![CDATA[connector17]]></Name>
-					<X>320</X><Y>420</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[third]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[distribution]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[SelectOutput5]]></ClassName>
-						<ItemName><![CDATA[out4]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-160</X><Y>0</Y></Point>
-						<Point><X>-160</X><Y>-270</Y></Point>
-						<Point><X>-175</X><Y>-270</Y></Point>
+						<Point><X>-50</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -580,7 +630,7 @@
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>-130</X><Y>0</Y></Point>
 						<Point><X>-130</X><Y>-130</Y></Point>
-						<Point><X>-155</X><Y>-130</Y></Point>
+						<Point><X>-190</X><Y>-130</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -609,81 +659,13 @@
 					<TargetConnectableItemReference>
 						<PackageName><![CDATA[gikkon]]></PackageName>
 						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port1]]></ItemName>
+						<ItemName><![CDATA[outPort]]></ItemName>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>-30</X><Y>0</Y></Point>
 						<Point><X>-30</X><Y>80</Y></Point>
 						<Point><X>-270</X><Y>80</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1792066456456</Id>
-					<Name><![CDATA[connector3]]></Name>
-					<X>290</X><Y>160</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[second]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[distribution]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[SelectOutput5]]></ClassName>
-						<ItemName><![CDATA[out2]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-110</X><Y>0</Y></Point>
-						<Point><X>-110</X><Y>-50</Y></Point>
-						<Point><X>-145</X><Y>-50</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1792066488279</Id>
-					<Name><![CDATA[connector1]]></Name>
-					<X>280</X><Y>90</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[main]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[distribution]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[SelectOutput5]]></ClassName>
-						<ItemName><![CDATA[out1]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-135</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -747,12 +729,12 @@
 					<TargetConnectableItemReference>
 						<PackageName><![CDATA[gikkon]]></PackageName>
 						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port1]]></ItemName>
+						<ItemName><![CDATA[outPort]]></ItemName>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-160</X><Y>0</Y></Point>
-						<Point><X>-190</X><Y>0</Y></Point>
+						<Point><X>-90</X><Y>0</Y></Point>
+						<Point><X>-95</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -788,9 +770,11 @@
 						<Point><X>55</X><Y>0</Y></Point>
 						<Point><X>55</X><Y>-70</Y></Point>
 						<Point><X>-90</X><Y>-70</Y></Point>
-						<Point><X>-280</X><Y>-70</Y></Point>
-						<Point><X>-280</X><Y>70</Y></Point>
-						<Point><X>-240</X><Y>70</Y></Point>
+						<Point><X>-300</X><Y>-70</Y></Point>
+						<Point><X>-300</X><Y>10</Y></Point>
+						<Point><X>-255</X><Y>10</Y></Point>
+						<Point><X>-255</X><Y>70</Y></Point>
+						<Point><X>-225</X><Y>70</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -826,7 +810,9 @@
 						<Point><X>70</X><Y>0</Y></Point>
 						<Point><X>70</X><Y>-100</Y></Point>
 						<Point><X>-330</X><Y>-100</Y></Point>
-						<Point><X>-330</X><Y>310</Y></Point>
+						<Point><X>-330</X><Y>240</Y></Point>
+						<Point><X>-240</X><Y>240</Y></Point>
+						<Point><X>-240</X><Y>310</Y></Point>
 						<Point><X>-210</X><Y>310</Y></Point>
 					</Points>
 				</Connector>
@@ -856,11 +842,11 @@
 					<TargetConnectableItemReference>
 						<PackageName><![CDATA[gikkon]]></PackageName>
 						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port1]]></ItemName>
+						<ItemName><![CDATA[outPort]]></ItemName>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-60</X><Y>0</Y></Point>
+						<Point><X>-45</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -930,9 +916,9 @@
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>60</X><Y>0</Y></Point>
 						<Point><X>60</X><Y>-120</Y></Point>
-						<Point><X>-150</X><Y>-120</Y></Point>
-						<Point><X>-150</X><Y>-70</Y></Point>
-						<Point><X>-130</X><Y>-70</Y></Point>
+						<Point><X>-60</X><Y>-120</Y></Point>
+						<Point><X>-60</X><Y>-70</Y></Point>
+						<Point><X>-35</X><Y>-70</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -998,48 +984,11 @@
 					<TargetConnectableItemReference>
 						<PackageName><![CDATA[gikkon]]></PackageName>
 						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port1]]></ItemName>
+						<ItemName><![CDATA[outPort]]></ItemName>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>430</X><Y>370</Y></Point>
 						<Point><X>360</X><Y>370</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
-					<Id>1793636760416</Id>
-					<Name><![CDATA[connector13]]></Name>
-					<X>450</X><Y>420</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[changeQueueThird]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[SelectOutput5]]></ClassName>
-						<ItemName><![CDATA[out1]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[Main]]></ClassName>
-						<ItemName><![CDATA[second]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[port]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>50</X><Y>0</Y></Point>
-						<Point><X>50</X><Y>-50</Y></Point>
-						<Point><X>-190</X><Y>-50</Y></Point>
-						<Point><X>-190</X><Y>-260</Y></Point>
-						<Point><X>-160</X><Y>-260</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -1109,10 +1058,164 @@
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>50</X><Y>0</Y></Point>
 						<Point><X>50</X><Y>80</Y></Point>
-						<Point><X>-180</X><Y>80</Y></Point>
-						<Point><X>-180</X><Y>-280</Y></Point>
-						<Point><X>-180</X><Y>-350</Y></Point>
-						<Point><X>-170</X><Y>-350</Y></Point>
+						<Point><X>-75</X><Y>80</Y></Point>
+						<Point><X>-75</X><Y>-155</Y></Point>
+						<Point><X>-100</X><Y>-155</Y></Point>
+						<Point><X>-100</X><Y>-250</Y></Point>
+						<Point><X>-100</X><Y>-350</Y></Point>
+						<Point><X>-75</X><Y>-350</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796068350551</Id>
+					<Name><![CDATA[connector18]]></Name>
+					<X>375</X><Y>90</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[main]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[port]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[distribution]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput5]]></ClassName>
+						<ItemName><![CDATA[out1]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-45</X><Y>0</Y></Point>
+						<Point><X>-55</X><Y>0</Y></Point>
+						<Point><X>-65</X><Y>0</Y></Point>
+						<Point><X>-80</X><Y>0</Y></Point>
+						<Point><X>-265</X><Y>0</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796069150701</Id>
+					<Name><![CDATA[connector20]]></Name>
+					<X>305</X><Y>160</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[second]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[port]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[distribution]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput5]]></ClassName>
+						<ItemName><![CDATA[out2]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-50</X><Y>0</Y></Point>
+						<Point><X>-60</X><Y>0</Y></Point>
+						<Point><X>-65</X><Y>0</Y></Point>
+						<Point><X>-70</X><Y>0</Y></Point>
+						<Point><X>-125</X><Y>0</Y></Point>
+						<Point><X>-125</X><Y>-50</Y></Point>
+						<Point><X>-195</X><Y>-50</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796069341954</Id>
+					<Name><![CDATA[connector13]]></Name>
+					<X>450</X><Y>420</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[changeQueueThird]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput5]]></ClassName>
+						<ItemName><![CDATA[out1]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[second]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[port]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>55</X><Y>0</Y></Point>
+						<Point><X>55</X><Y>-95</Y></Point>
+						<Point><X>-160</X><Y>-95</Y></Point>
+						<Point><X>-160</X><Y>-260</Y></Point>
+						<Point><X>-145</X><Y>-260</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796069585869</Id>
+					<Name><![CDATA[connector22]]></Name>
+					<X>320</X><Y>420</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[third]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[port]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[Main]]></ClassName>
+						<ItemName><![CDATA[distribution]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput5]]></ClassName>
+						<ItemName><![CDATA[out4]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-30</X><Y>0</Y></Point>
+						<Point><X>-60</X><Y>0</Y></Point>
+						<Point><X>-70</X><Y>0</Y></Point>
+						<Point><X>-80</X><Y>0</Y></Point>
+						<Point><X>-160</X><Y>0</Y></Point>
+						<Point><X>-160</X><Y>-270</Y></Point>
+						<Point><X>-210</X><Y>-270</Y></Point>
 					</Points>
 				</Connector>
 			</Connectors>
@@ -1120,7 +1223,7 @@
 				<Event>
 					<Id>1791529114893</Id>
 					<Name><![CDATA[excel_write]]></Name>
-					<X>-300</X><Y>50</Y>
+					<X>-320</X><Y>50</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1185,9 +1288,9 @@ Object[] values = {
 };
 
 //проверяем кол-во столбцов и заголовков
-if (values.length == excel_headers.size()){
+if (values.length == excel_general_headers.size()){
     //заполняем столбцы Excel
-	for (int i = 0; i < excel_headers.size(); i++) {
+	for (int i = 0; i < excel_general_headers.size(); i++) {
 	    // Записываем значение в i-й столбец на первом листе
 	    excel_logs.setCellValue(values[i].toString(), 1, current_excel_row, i+1);
 	}
@@ -1201,7 +1304,7 @@ else{
 				<Event>
 					<Id>1791532239603</Id>
 					<Name><![CDATA[fill_excel_headers]]></Name>
-					<X>-300</X><Y>20</Y>
+					<X>-320</X><Y>20</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1230,9 +1333,16 @@ else{
 					</Properties>
 					<Action><![CDATA[//если файл пустой, заполняем заголовки
 if (excel_logs.getLastRowNum("all_runs") <= excel_logs.getFirstRowNum("all_runs")){
-	for (int i = 0; i < excel_headers.size(); i++) {
+	for (int i = 0; i < excel_general_headers.size(); i++) {
 		 // Записываем заголовок в i-й столбец на первом листе
-		 excel_logs.setCellValue(excel_headers.get(i), 1, 1, i+1);
+		 excel_logs.setCellValue(excel_general_headers.get(i), 1, 1, i+1);
+		}
+}
+//если файл пустой, заполняем заголовки
+if (excel_logs.getLastRowNum("participants") <= excel_logs.getFirstRowNum("participants")){
+	for (int i = 0; i < excel_participants_headers.size(); i++) {
+		 // Записываем заголовок в i-й столбец на втором листе
+		 excel_logs.setCellValue(excel_participants_headers.get(i), 2, 1, i+1);
 		}
 }
 ]]></Action>
@@ -1240,7 +1350,7 @@ if (excel_logs.getLastRowNum("all_runs") <= excel_logs.getFirstRowNum("all_runs"
 				<Event>
 					<Id>1794053018965</Id>
 					<Name><![CDATA[update_frequency]]></Name>
-					<X>-300</X><Y>80</Y>
+					<X>-320</X><Y>80</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1358,7 +1468,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<TableFunction AccessType="public" StaticFunction="false">
 					<Id>1794052699924</Id>
 					<Name><![CDATA[arrival_frequency]]></Name>
-					<X>-300</X><Y>200</Y>
+					<X>-320</X><Y>270</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1400,7 +1510,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<ExcelFile>
 					<Id>1791529525374</Id>
 					<Name><![CDATA[excel_logs]]></Name>
-					<X>-300</X><Y>115</Y>
+					<X>-320</X><Y>115</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1623,9 +1733,15 @@ return triangular( 40, 80, 120);]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[pushProtocol]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[false]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[discardHangingEntities]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[false]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onBeforeArrival]]></Name>
@@ -1668,7 +1784,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<EmbeddedObject>
 					<Id>1790758162659</Id>
 					<Name><![CDATA[distribution]]></Name>
-					<X>115</X><Y>80</Y>
+					<X>80</X><Y>80</Y>
 					<Label><X>-20</X><Y>-10</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -1736,25 +1852,29 @@ return triangular( 40, 80, 120);]]></Body>
 						<Parameter>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[main_people_count+=1]]></Code>
+								<Code><![CDATA[main_people_count+=1;
+agent.first_entrance_type = EntranceType.MainEntrance;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[second_people_count+=1]]></Code>
+								<Code><![CDATA[second_people_count+=1;
+agent.first_entrance_type = EntranceType.Second;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit3]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[pass_people_count+=1]]></Code>
+								<Code><![CDATA[pass_people_count+=1;
+agent.first_entrance_type = EntranceType.Pass;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit4]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[third_people_count+=1]]></Code>
+								<Code><![CDATA[third_people_count+=1;
+agent.first_entrance_type = EntranceType.Third;]]></Code>
 							</Value>
 						</Parameter>
 						<Parameter>
@@ -2007,7 +2127,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<EmbeddedObject>
 					<Id>1792066453920</Id>
 					<Name><![CDATA[second]]></Name>
-					<X>280</X><Y>140</Y>
+					<X>295</X><Y>140</Y>
 					<Label><X>-10</X><Y>-5</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2090,7 +2210,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<EmbeddedObject>
 					<Id>1792066485746</Id>
 					<Name><![CDATA[main]]></Name>
-					<X>270</X><Y>70</Y>
+					<X>365</X><Y>70</Y>
 					<Label><X>0</X><Y>-5</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -2243,6 +2363,9 @@ return triangular( 40, 80, 120);]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[choiceIsVolatile]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
@@ -2251,7 +2374,6 @@ return triangular( 40, 80, 120);]]></Body>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь main на " + agent.next_entrance_type);
 	agent.moveToInTime(secondWait, WalkTimeMainSecond); 
 	changed_queue_count++;
 	}]]></Code>
@@ -2261,7 +2383,6 @@ return triangular( 40, 80, 120);]]></Body>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь main на " + agent.next_entrance_type);
 	agent.moveToInTime(thirdWait, WalkTimeMainThird);
 	changed_queue_count++;
 	}]]></Code>
@@ -2375,6 +2496,9 @@ return triangular( 40, 80, 120);]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[choiceIsVolatile]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
@@ -2383,7 +2507,6 @@ return triangular( 40, 80, 120);]]></Body>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь second на " + agent.next_entrance_type);
 	agent.moveToInTime(mainWait, WalkTimeMainSecond);
 	changed_queue_count++;
 }]]></Code>
@@ -2393,7 +2516,6 @@ return triangular( 40, 80, 120);]]></Body>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь second на " + agent.next_entrance_type);
 	agent.moveToInTime(thirdWait,WalkTimeSecondThird);
 	changed_queue_count++;
 }]]></Code>
@@ -2507,6 +2629,9 @@ return triangular( 40, 80, 120);]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[choiceIsVolatile]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
@@ -2515,7 +2640,6 @@ return triangular( 40, 80, 120);]]></Body>
 							<Name><![CDATA[onExit1]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь third на " + agent.next_entrance_type);
 	agent.moveToInTime(secondWait, WalkTimeSecondThird);
 	changed_queue_count++;
 }]]></Code>
@@ -2525,7 +2649,6 @@ return triangular( 40, 80, 120);]]></Body>
 							<Name><![CDATA[onExit2]]></Name>
 							<Value Class="CodeValue">
 								<Code><![CDATA[if (agent.is_changed_queue){
-	traceln("сменил очередь third на " + agent.next_entrance_type);
 	agent.moveToInTime(mainWait, WalkTimeMainThird);
 	changed_queue_count++;
 }]]></Code>
@@ -4094,106 +4217,14 @@ return triangular( 40, 80, 120);]]></Body>
 					<DataItem>
 					<Id>1792670861822</Id>
 					<Expression><![CDATA[main.mainParticipantsTMDelay.mean()]]></Expression>
-					<Color>-60269</Color>
-						<Title><![CDATA[Центральный вход]]></Title>
+					<Color>-3308225</Color>
+						<Title><![CDATA[Гость]]></Title>
 					</DataItem>
 					<DataItem>
 					<Id>1792670861823</Id>
-					<Expression><![CDATA[second.mainParticipantsTMDelay.mean()]]></Expression>
-					<Color>-29696</Color>
-						<Title><![CDATA[Вход 2]]></Title>
-					</DataItem>
-					<DataItem>
-					<Id>1792670861824</Id>
-					<Expression><![CDATA[pass.mainParticipantsTMDelay.mean()]]></Expression>
-					<Color>-12799119</Color>
-						<Title><![CDATA[Вход гикпасс]]></Title>
-					</DataItem>
-					<DataItem>
-					<Id>1792670861825</Id>
-					<Expression><![CDATA[third.mainParticipantsTMDelay.mean()]]></Expression>
-					<Color>-9807155</Color>
-						<Title><![CDATA[Вход на Щорса]]></Title>
-					</DataItem>
-					<ScaleFromExpression><![CDATA[0]]></ScaleFromExpression>
-					<ScaleToExpression><![CDATA[1]]></ScaleToExpression>
-					<ScaleType>AUTO</ScaleType>
-					<Bars>
-						<Direction>UP</Direction>
-						<RelativeWidth>0.8</RelativeWidth>
-					</Bars>
-    			</BarChart>
-    			<BarChart>
-					<Id>1792671148464</Id>
-					<Name><![CDATA[chart5]]></Name>
-					<X>860</X><Y>1040</Y>
-					<Label><X>0</X><Y>-10</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
-					<AutoUpdate>true</AutoUpdate>
-					<RecurrenceProperties>
-						<Id>1792671148462</Id>
-						<OccurrenceAtTime>true</OccurrenceAtTime>
-						<OccurrenceDate>1792483200000</OccurrenceDate>
-						<OccurrenceTime Class="CodeUnitValue">
-							<Code><![CDATA[0]]></Code>
-							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
-						</OccurrenceTime>
-						<RecurrenceCode Class="CodeUnitValue">
-							<Code><![CDATA[1]]></Code>
-							<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
-						</RecurrenceCode>
-					</RecurrenceProperties>
-					<EmbeddedIcon>false</EmbeddedIcon>
-					<Width>290</Width>
-					<Height>180</Height>
-					<BackgroundColor/>
-					<BorderColor/>
-					<ChartArea>
-						<XOffset>30</XOffset>
-						<YOffset>30</YOffset>
-						<Width>100</Width>
-						<Height>120</Height>
-						<BackgroundColor>-1</BackgroundColor>
-						<BorderColor>-16777216</BorderColor>
-						<GridColor>-12566464</GridColor>
-					</ChartArea>
-					<Legend>
-						<Place>EAST</Place>
-						<TextColor>-16777216</TextColor>
-						<Size>150</Size>
-					</Legend>
-					<Labels>
-						<HorLabelsPosition>DEFAULT</HorLabelsPosition>
-						<VerLabelsPosition>DEFAULT</VerLabelsPosition>
-						<TextColor>-12566464</TextColor>
-					</Labels>
-					<ShowLegend>true</ShowLegend>
-					<DataItem>
-					<Id>1792671148458</Id>
 					<Expression><![CDATA[main.cosplayParticipantsTMDelay.mean()]]></Expression>
-					<Color>-60269</Color>
-						<Title><![CDATA[Центральный вход]]></Title>
-					</DataItem>
-					<DataItem>
-					<Id>1792671148459</Id>
-					<Expression><![CDATA[second.cosplayParticipantsTMDelay.mean()]]></Expression>
-					<Color>-29696</Color>
-						<Title><![CDATA[Вход 2]]></Title>
-					</DataItem>
-					<DataItem>
-					<Id>1792671148460</Id>
-					<Expression><![CDATA[pass.cosplayParticipantsTMDelay.mean()]]></Expression>
-					<Color>-12799119</Color>
-						<Title><![CDATA[Вход гикпасс]]></Title>
-					</DataItem>
-					<DataItem>
-					<Id>1792671148461</Id>
-					<Expression><![CDATA[third.cosplayParticipantsTMDelay.mean()]]></Expression>
-					<Color>-9807155</Color>
-						<Title><![CDATA[Вход на Щорса]]></Title>
+					<Color>-16744448</Color>
+						<Title><![CDATA[Косплеер]]></Title>
 					</DataItem>
 					<ScaleFromExpression><![CDATA[0]]></ScaleFromExpression>
 					<ScaleToExpression><![CDATA[1]]></ScaleToExpression>
@@ -4206,7 +4237,7 @@ return triangular( 40, 80, 120);]]></Body>
 				<Text>
 					<Id>1792671178302</Id>
 					<Name><![CDATA[text4]]></Name>
-					<X>540</X><Y>1000</Y>
+					<X>540</X><Y>1030</Y>
 					<Label><X>0</X><Y>-10</Y></Label>
 					<PublicFlag>true</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -4216,28 +4247,7 @@ return triangular( 40, 80, 120);]]></Body>
 					<Z>0</Z>
 					<Rotation>0.0</Rotation>
 					<Color>-16777216</Color>
-					<Text><![CDATA[Среднее время в очереди (обычный гость)]]></Text>
-					<Font>
-						<Name>Times New Roman</Name>
-						<Size>18</Size>
-						<Style>0</Style>
-					</Font>
-					<Alignment>LEFT</Alignment>
-				</Text>
-				<Text>
-					<Id>1792671188780</Id>
-					<Name><![CDATA[text5]]></Name>
-					<X>880</X><Y>1000</Y>
-					<Label><X>0</X><Y>-10</Y></Label>
-					<PublicFlag>true</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<DrawMode>SHAPE_DRAW_2D</DrawMode>
-					<EmbeddedIcon>false</EmbeddedIcon>
-					<Z>0</Z>
-					<Rotation>0.0</Rotation>
-					<Color>-16777216</Color>
-					<Text><![CDATA[Среднее время в очереди (косплеер)]]></Text>
+					<Text><![CDATA[Среднее время в очереди]]></Text>
 					<Font>
 						<Name>Times New Roman</Name>
 						<Size>18</Size>
@@ -5800,6 +5810,135 @@ return triangular( 40, 80, 120);]]></Body>
 						</InitialValue>
 					</Properties>
 				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796062873068</Id>
+					<Name><![CDATA[changed_queue_times]]></Name>
+					<X>20</X><Y>100</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796136075026</Id>
+					<Name><![CDATA[first_entrance_type]]></Name>
+					<X>20</X><Y>200</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[EntranceType]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[EntranceType.Default]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796136292700</Id>
+					<Name><![CDATA[time_in_queue1]]></Name>
+					<X>20</X><Y>230</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796136389798</Id>
+					<Name><![CDATA[time_in_queue2]]></Name>
+					<X>20</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796139653068</Id>
+					<Name><![CDATA[change_queue_reason]]></Name>
+					<X>340</X><Y>200</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[String]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[""]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796139854533</Id>
+					<Name><![CDATA[mean_length_queue1]]></Name>
+					<X>180</X><Y>230</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796139886648</Id>
+					<Name><![CDATA[mean_length_queue2]]></Name>
+					<X>180</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796140009641</Id>
+					<Name><![CDATA[mean_time_queue1]]></Name>
+					<X>340</X><Y>230</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
+				<Variable Class="PlainVariable">
+					<Id>1796140054346</Id>
+					<Name><![CDATA[mean_time_queue2]]></Name>
+					<X>340</X><Y>260</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Properties SaveInSnapshot="true" Constant="false" AccessType="public" StaticVariable="false">
+						<Type><![CDATA[double]]></Type>        
+						<InitialValue Class="CodeValue">
+							<Code><![CDATA[0]]></Code>
+						</InitialValue>
+					</Properties>
+				</Variable>
 				<Variable Class="Parameter">
 					<Id>1792668358738</Id>
 					<Name><![CDATA[type]]></Name>
@@ -5907,7 +6046,129 @@ return triangular( 40, 80, 120);]]></Body>
 					<ApplyShading>true</ApplyShading>
 					<InternalLighting>OFF</InternalLighting>
 					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[is_changed_queue == false]]></VisibleCode>
 </Figure3D>
+				<Figure3D>
+					<Id>1796063467891</Id>
+					<Name><![CDATA[person1]]></Name>
+					<X>0</X><Y>0</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<X>0</X><Y>0</Y><Z>0</Z>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<ResourceReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[3d/person.dae]]></ClassName>
+					</ResourceReference>
+					<ColorTable>
+						<ColorMapping>
+							<Name><![CDATA[Material__3__Surf]]></Name>
+							<OriginalColor>-3355444</OriginalColor>
+							<Color>-16776961</Color>
+						</ColorMapping>
+						<ColorMapping>
+							<Name><![CDATA[Material__5__Surf]]></Name>
+							<OriginalColor>-3355444</OriginalColor>
+							<Color>-14774017</Color>
+						</ColorMapping>
+						<ColorMapping>
+							<Name><![CDATA[Material__6__Surf]]></Name>
+							<OriginalColor>-4083577</OriginalColor>
+						</ColorMapping>
+						<ColorMapping>
+							<Name><![CDATA[Material__2__Surf]]></Name>
+							<OriginalColor>-13355980</OriginalColor>
+							<Color>-8388480</Color>
+						</ColorMapping>
+						<ColorMapping>
+							<Name><![CDATA[Material__4__Surf]]></Name>
+							<OriginalColor>-13355980</OriginalColor>
+							<Color>-4565549</Color>
+						</ColorMapping>
+						<ColorMapping>
+							<Name><![CDATA[Material__1__Surf]]></Name>
+							<OriginalColor>-5279952</OriginalColor>
+							<Color>-16744320</Color>
+						</ColorMapping>
+					</ColorTable>
+					<AutoScale>true</AutoScale>
+					<Scale>1.0</Scale>
+					<Rotation>0.0</Rotation>
+					<AxisOrder>YZX_AXIS_ORDER</AxisOrder>
+					<ApplyShading>true</ApplyShading>
+					<InternalLighting>OFF</InternalLighting>
+					<IgnoreSceneLights>false</IgnoreSceneLights>
+					<VisibleCode><![CDATA[is_changed_queue == true]]></VisibleCode>
+</Figure3D>
+				<Text>
+					<Id>1796071866987</Id>
+					<Name><![CDATA[text]]></Name>
+					<X>-15</X><Y>-16</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<VisibleCode><![CDATA[is_changed_queue == true]]></VisibleCode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[]]></Text>
+					<TextCode><![CDATA[String.format("to " + next_entrance_type)]]></TextCode>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>10</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+				<Text>
+					<Id>1796140072868</Id>
+					<Name><![CDATA[text1]]></Name>
+					<X>20</X><Y>150</Y>
+					<Label><X>0</X><Y>-10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<Rotation>0.0</Rotation>
+					<Color>-16777216</Color>
+					<Text><![CDATA[Переменные для логирования поведения агента]]></Text>
+					<Font>
+						<Name>SansSerif</Name>
+						<Size>18</Size>
+						<Style>0</Style>
+					</Font>
+					<Alignment>LEFT</Alignment>
+				</Text>
+				<Rectangle>
+					<Id>1796140113133</Id>
+					<Name><![CDATA[rectangle]]></Name>
+					<X>10</X><Y>140</Y>
+					<Label><X>10</X><Y>10</Y></Label>
+					<PublicFlag>true</PublicFlag>
+					<PresentationFlag>false</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<DrawMode>SHAPE_DRAW_2D3D</DrawMode>
+					<EmbeddedIcon>false</EmbeddedIcon>
+					<Z>0</Z>
+					<ZHeight>10</ZHeight>
+					<LineWidth>1</LineWidth>
+					<LineColor>-16777216</LineColor>
+					<LineMaterial>null</LineMaterial>
+					<LineStyle>SOLID</LineStyle>
+					<Width>470</Width>
+					<Height>160</Height>
+					<Rotation>0.0</Rotation>
+					<FillColor/>
+					<FillMaterial>null</FillMaterial>
+				</Rectangle>
 			</Presentation>
 
 				</Level>
@@ -6168,7 +6429,7 @@ return triangular( 40, 80, 120);]]></Body>
 				</Port>
 				<Port>
 					<Id>1792065878704</Id>
-					<Name><![CDATA[port1]]></Name>
+					<Name><![CDATA[outPort]]></Name>
 					<X>500</X><Y>100</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>true</PublicFlag>
@@ -6372,42 +6633,9 @@ return triangular( 40, 80, 120);]]></Body>
 					</Points>
 				</Connector>
 				<Connector>
-					<Id>1792403999218</Id>
-					<Name><![CDATA[connector5]]></Name>
-					<X>320</X><Y>320</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[queue]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[Queue]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[queueTMStart]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[TimeMeasureStart]]></ClassName>
-						<ItemName><![CDATA[out]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-30</X><Y>0</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
 					<Id>1792403999220</Id>
 					<Name><![CDATA[connector9]]></Name>
-					<X>280</X><Y>320</Y>
+					<X>230</X><Y>200</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -6434,7 +6662,7 @@ return triangular( 40, 80, 120);]]></Body>
 					</TargetConnectableItemReference>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-100</X><Y>0</Y></Point>
+						<Point><X>-40</X><Y>0</Y></Point>
 					</Points>
 				</Connector>
 				<Connector>
@@ -6471,42 +6699,9 @@ return triangular( 40, 80, 120);]]></Body>
 					</Points>
 				</Connector>
 				<Connector>
-					<Id>1792404004884</Id>
-					<Name><![CDATA[connector10]]></Name>
-					<X>420</X><Y>320</Y>
-					<Label><X>10</X><Y>0</Y></Label>
-					<PublicFlag>false</PublicFlag>
-					<PresentationFlag>true</PresentationFlag>
-					<ShowLabel>false</ShowLabel>
-					<SourceEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[queueTMEnd]]></ItemName>
-					</SourceEmbeddedObjectReference>
-					<SourceConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[TimeMeasureEnd]]></ClassName>
-						<ItemName><![CDATA[in]]></ItemName>
-					</SourceConnectableItemReference>
-					<TargetEmbeddedObjectReference>
-						<PackageName><![CDATA[gikkon]]></PackageName>
-						<ClassName><![CDATA[CustomQueue]]></ClassName>
-						<ItemName><![CDATA[queue]]></ItemName>
-					</TargetEmbeddedObjectReference>
-					<TargetConnectableItemReference>
-						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
-						<ClassName><![CDATA[Queue]]></ClassName>
-						<ItemName><![CDATA[out]]></ItemName>
-					</TargetConnectableItemReference>
-					<Points>
-						<Point><X>0</X><Y>0</Y></Point>
-						<Point><X>-60</X><Y>0</Y></Point>
-					</Points>
-				</Connector>
-				<Connector>
 					<Id>1792405070611</Id>
 					<Name><![CDATA[connector]]></Name>
-					<X>170</X><Y>320</Y>
+					<X>180</X><Y>200</Y>
 					<Label><X>10</X><Y>0</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -6525,13 +6720,143 @@ return triangular( 40, 80, 120);]]></Body>
 					<Points>
 						<Point><X>0</X><Y>0</Y></Point>
 						<Point><X>-20</X><Y>0</Y></Point>
-						<Point><X>-20</X><Y>-220</Y></Point>
-						<Point><X>220</X><Y>-220</Y></Point>
-						<Point><X>230</X><Y>-220</Y></Point>
-						<Point><X>240</X><Y>-220</Y></Point>
-						<Point><X>250</X><Y>-220</Y></Point>
-						<Point><X>270</X><Y>-220</Y></Point>
-						<Point><X>290</X><Y>-220</Y></Point>
+						<Point><X>-20</X><Y>-100</Y></Point>
+						<Point><X>210</X><Y>-100</Y></Point>
+						<Point><X>220</X><Y>-100</Y></Point>
+						<Point><X>230</X><Y>-100</Y></Point>
+						<Point><X>240</X><Y>-100</Y></Point>
+						<Point><X>260</X><Y>-100</Y></Point>
+						<Point><X>280</X><Y>-100</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796066193409</Id>
+					<Name><![CDATA[connector11]]></Name>
+					<X>300</X><Y>200</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[queue]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[Queue]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[queueTMStart]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[TimeMeasureStart]]></ClassName>
+						<ItemName><![CDATA[out]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-15</X><Y>0</Y></Point>
+						<Point><X>-20</X><Y>0</Y></Point>
+						<Point><X>-30</X><Y>0</Y></Point>
+						<Point><X>-60</X><Y>0</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796070334897</Id>
+					<Name><![CDATA[connector5]]></Name>
+					<X>420</X><Y>320</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[queueTMEnd]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[TimeMeasureEnd]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[selectOutput]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[outF]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-5</X><Y>0</Y></Point>
+						<Point><X>-50</X><Y>0</Y></Point>
+						<Point><X>-50</X><Y>-110</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796070334899</Id>
+					<Name><![CDATA[connector10]]></Name>
+					<X>360</X><Y>200</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[selectOutput]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[in]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[queue]]></ItemName>
+					</TargetEmbeddedObjectReference>
+					<TargetConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[Queue]]></ClassName>
+						<ItemName><![CDATA[out]]></ItemName>
+					</TargetConnectableItemReference>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>-20</X><Y>0</Y></Point>
+					</Points>
+				</Connector>
+				<Connector>
+					<Id>1796070405763</Id>
+					<Name><![CDATA[connector12]]></Name>
+					<X>380</X><Y>200</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>false</ShowLabel>
+					<SourceEmbeddedObjectReference>
+						<PackageName><![CDATA[gikkon]]></PackageName>
+						<ClassName><![CDATA[CustomQueue]]></ClassName>
+						<ItemName><![CDATA[selectOutput]]></ItemName>
+					</SourceEmbeddedObjectReference>
+					<SourceConnectableItemReference>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+						<ItemName><![CDATA[outT]]></ItemName>
+					</SourceConnectableItemReference>
+					<TargetId>1792065878704</TargetId>
+					<Points>
+						<Point><X>0</X><Y>0</Y></Point>
+						<Point><X>140</X><Y>0</Y></Point>
+						<Point><X>140</X><Y>-100</Y></Point>
+						<Point><X>120</X><Y>-100</Y></Point>
 					</Points>
 				</Connector>
 			</Connectors>
@@ -6580,15 +6905,19 @@ var main_length = main.main.queue.statsSize.mean();  //на главном вх�
 var second_length = main.second.queue.statsSize.mean();//на втором
 var third_length = main.third.queue.statsSize.mean();  // на третьем(на Щорса)
 
+if(this_length <= main.AcceptableQueueLength) return false;
+
 //если стоим у главного:
 if (type == EntranceType.MainEntrance){  
 	if(main_length > main.AcceptableQueueLength && second_length <= main.AcceptableQueueLength
 	&& main_length / second_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Second;
+		participant.change_queue_reason = "короче очередь";
 	}	
 	if(main_length > main.AcceptableQueueLength && third_length <= main.AcceptableQueueLength
 	&& main_length / third_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Third;
+		participant.change_queue_reason = "короче очередь";
 	}	
 }
 //если стоим у второго:
@@ -6596,10 +6925,12 @@ else if (type == EntranceType.Second){
 	if(second_length > main.AcceptableQueueLength && main_length <= main.AcceptableQueueLength 
 	&& second_length / main_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		participant.change_queue_reason = "короче очередь";
 	}	
 	if(second_length > main.AcceptableQueueLength && third_length <= main.AcceptableQueueLength
 	&& second_length / third_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Third;
+		participant.change_queue_reason = "короче очередь";
 	}	
 }
 //если стоим у третьего:
@@ -6607,10 +6938,12 @@ else if (type == EntranceType.Third){
 	if(third_length > main.AcceptableQueueLength && main_length <= main.AcceptableQueueLength 
 	&& third_length / main_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		participant.change_queue_reason = "короче очередь";
 	}	
 	if(third_length > main.AcceptableQueueLength && second_length <= main.AcceptableQueueLength
 	&& third_length / main_length >= main.QueueSizeRatio){
 		participant.next_entrance_type = EntranceType.Second;
+		participant.change_queue_reason = "короче очередь";
 	}	
 }
 return participant.next_entrance_type != EntranceType.Default;]]></Body>
@@ -6636,7 +6969,7 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 					<Body><![CDATA[//допустимая разница между временем ожидания
 //в текущей очереди и временем ожидания в очереди
 //у другого входа плюс время на путь до другого входа
-var epsilon = 10.0; //в минутах
+var epsilon = 7.0; //в минутах
 
 //время ходьбы между входами в минутах
 //если walk_matters = true, то это значение учитывается
@@ -6646,6 +6979,9 @@ var main_third_walk_time = walk_matters? 23.0 : 0;
 
 //среднее время пребывания в текущей очереди
 var time = queueTMEnd.distribution.mean();
+
+if (time <= main.MinWaitTime) return false;
+
 //среднее время пребывания в очередях:
 var main_time = main.main.queueTMEnd.distribution.mean();  //на главном входе
 var second_time = main.second.queueTMEnd.distribution.mean();//на втором
@@ -6665,32 +7001,140 @@ var third_to_second_profit = time - (second_third_walk_time + second_time);//н�
 
 //если стоим у главного:
 if (type == EntranceType.MainEntrance){  
-	if(main_to_second_profit >= epsilon && main_to_second_profit > main_to_third_profit){
+	if(main_to_second_profit > epsilon && main_to_second_profit > main_to_third_profit){
 		participant.next_entrance_type = EntranceType.Second;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_second_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
-	if(main_to_third_profit >= epsilon && main_to_third_profit >= main_to_second_profit){
+	if(main_to_third_profit > epsilon && main_to_third_profit >= main_to_second_profit){
 		participant.next_entrance_type = EntranceType.Third;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 }
 //если стоим у второго:
 else if (type == EntranceType.Second){  
-	if(second_to_main_profit >= epsilon && second_to_main_profit > second_to_third_profit ){
+	if(second_to_main_profit > epsilon && second_to_main_profit > second_to_third_profit ){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_second_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
-	if(second_to_third_profit >= epsilon && second_to_third_profit >= second_to_main_profit){
+	if(second_to_third_profit > epsilon && second_to_third_profit >= second_to_main_profit){
 		participant.next_entrance_type = EntranceType.Third;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", second_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 }
 //если стоим у третьего:
 else if (type == EntranceType.Third){  
-	if(third_to_main_profit >= epsilon && third_to_main_profit > third_to_second_profit ){
+	if(third_to_main_profit > epsilon && third_to_main_profit > third_to_second_profit ){
 		participant.next_entrance_type = EntranceType.MainEntrance;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", main_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
-	if(third_to_second_profit >= epsilon && third_to_second_profit  >= third_to_main_profit){
+	if(third_to_second_profit > epsilon && third_to_second_profit  >= third_to_main_profit){
 		participant.next_entrance_type = EntranceType.Second;
+		if (walk_matters) 
+			participant.change_queue_reason = String.format("быстрее дойти за: %d минут", second_third_walk_time);
+		else
+			participant.change_queue_reason = String.format("меньше ждать");
 	}	
 }
 return participant.next_entrance_type != EntranceType.Default;]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[boolean]]></ReturnType>
+					<Id>1796070311342</Id>
+					<Name><![CDATA[check_if_leave]]></Name>
+					<X>30</X><Y>310</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Parameter>
+						<Name><![CDATA[agent]]></Name>
+						<Type><![CDATA[Participant]]></Type>
+					</Parameter>
+					<Body><![CDATA[if((!agent.is_changed_queue) &&
+(
+   ((main.StrategyQueueChoice == EvaluationQueue.QueueTime 
+   || main.StrategyQueueChoice == EvaluationQueue.QueueTimeWithWalk)
+	&& check_queue_time(agent, 
+		main.StrategyQueueChoice == EvaluationQueue.QueueTimeWithWalk) 
+	)
+	||(main.StrategyQueueChoice == EvaluationQueue.QueueLength 
+	   && check_queue_length(agent))
+))
+{
+	agent.is_changed_queue = true;
+	agent.changed_queue_times += 1;
+}]]></Body>
+				</Function>
+				<Function AccessType="default" StaticFunction="false">
+					<ReturnModificator>VOID</ReturnModificator>
+					<ReturnType><![CDATA[double]]></ReturnType>
+					<Id>1796135404904</Id>
+					<Name><![CDATA[write_logs]]></Name>
+					<X>30</X><Y>340</Y>
+					<Label><X>10</X><Y>0</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<Parameter>
+						<Name><![CDATA[agent]]></Name>
+						<Type><![CDATA[Participant]]></Type>
+					</Parameter>
+					<Body><![CDATA[//значения для всех столбцов
+Object[] values = {
+    //дата и время прогона
+	new Date(),
+	main.StrategyQueueChoice.name(),
+	main.AcceptableQueueLength,
+	main.MinWaitTime,
+	main.QueueSizeRatio,
+	
+	agent.getId(),
+	agent.type.name(),
+	//данные очереди 1
+	agent.first_entrance_type.name(),
+	agent.time_in_queue1,
+	agent.mean_length_queue1,
+	agent.mean_time_queue1,
+	
+	agent.change_queue_reason,
+	
+	//данные очереди 2 (если агент ее менял)
+	agent.next_entrance_type.name(),
+	agent.time_in_queue2,
+	agent.mean_length_queue1,
+	agent.mean_time_queue1,
+};
+
+var headers_length = main.excel_participants_headers.size();
+
+//проверяем кол-во столбцов и заголовков
+if (values.length == headers_length){
+    //заполняем столбцы Excel
+	for (int i = 0; i < headers_length; i++) {
+	    // Записываем значение в i-й столбец на втором листе
+	    main.excel_logs.setCellValue(values[i].toString(), 2, main.current_excel_row_people, i+1);
+	}
+	main.current_excel_row_people++; //увеличиваем номер строки для следующей записи
+}
+else{
+	traceln("Невозможно записать файл статистики, кол-во заголовков и значений разное!");
+}]]></Body>
 				</Function>
 			</Functions>
 			<AnalysisData>
@@ -7097,7 +7541,7 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 				<EmbeddedObject>
 					<Id>1792066035238</Id>
 					<Name><![CDATA[generalTMStart]]></Name>
-					<X>170</X><Y>300</Y>
+					<X>180</X><Y>180</Y>
 					<Label><X>-40</X><Y>50</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -7478,6 +7922,9 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onExit]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[write_logs(agent);]]></Code>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onWrapUpTerminated]]></Name>
@@ -7603,7 +8050,7 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 				<EmbeddedObject>
 					<Id>1792066035349</Id>
 					<Name><![CDATA[queue]]></Name>
-					<X>320</X><Y>300</Y>
+					<X>300</X><Y>180</Y>
 					<Label><X>0</X><Y>55</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -7649,6 +8096,10 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[timeout]]></Name>
+							<Value Class="CodeUnitValue">
+								<Code><![CDATA[1]]></Code>
+								<Unit Class="TimeUnits"><![CDATA[MINUTE]]></Unit>
+							</Value>
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[enablePreemption]]></Name>
@@ -7662,22 +8113,14 @@ return participant.next_entrance_type != EntranceType.Default;]]></Body>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
 							<Value Class="CodeValue">
-								<Code><![CDATA[boolean walk_time_matters = 
-	main.StrategyQueueChoice == EvaluationQueue.QueueTimeWithWalk;
-boolean time_matters = 
-	main.StrategyQueueChoice == EvaluationQueue.QueueTime;
-boolean length_matters = 
-	main.StrategyQueueChoice == EvaluationQueue.QueueLength;
-	
-if (!agent.is_changed_queue){
-	if (
-		( (time_matters || walk_time_matters)
-			&& check_queue_time(agent, walk_time_matters)
-		 )
-		 ||(length_matters && check_queue_length(agent))
-	    )
-		agent.is_changed_queue = true;
-    	queue.release(agent);
+								<Code><![CDATA[if(agent.changed_queue_times == 0){
+	check_if_leave(agent);
+	agent.mean_length_queue1 = self.statsSize.mean();
+	agent.mean_time_queue1 = queueTMEnd.distribution.mean();
+}
+else{
+	agent.mean_length_queue2 = self.statsSize.mean();
+	agent.mean_time_queue2 = queueTMEnd.distribution.mean();
 }]]></Code>
 							</Value>
 						</Parameter>
@@ -7835,7 +8278,7 @@ if (!agent.is_changed_queue){
 				<EmbeddedObject>
 					<Id>1792403996280</Id>
 					<Name><![CDATA[queueTMStart]]></Name>
-					<X>280</X><Y>300</Y>
+					<X>230</X><Y>180</Y>
 					<Label><X>-45</X><Y>-15</Y></Label>
 					<PublicFlag>false</PublicFlag>
 					<PresentationFlag>true</PresentationFlag>
@@ -7912,6 +8355,12 @@ if (!agent.is_changed_queue){
 						</Parameter>
 						<Parameter>
 							<Name><![CDATA[onEnter]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[if (agent.changed_queue_times == 0) 	
+	agent.time_in_queue1 = queueTMEnd.distribution.mean();
+else
+	agent.time_in_queue2 = queueTMEnd.distribution.mean();]]></Code>
+							</Value>
 						</Parameter>
 					</Parameters>
 					<ReplicationFlag>false</ReplicationFlag>
@@ -7932,6 +8381,85 @@ if (!agent.is_changed_queue){
 					<InitializationType>SPECIFIED_NUMBER</InitializationType>
 					<InitializationDatabaseTableQuery>
 						<Id>1792404002575</Id>
+						<TableReference>
+						</TableReference>
+					</InitializationDatabaseTableQuery>
+					<InitializationDatabaseType>ONE_AGENT_PER_DATABASE_RECORD</InitializationDatabaseType>
+					<QuantityColumn>
+					</QuantityColumn>
+				</EmbeddedObject>
+				<EmbeddedObject>
+					<Id>1796070333133</Id>
+					<Name><![CDATA[selectOutput]]></Name>
+					<X>350</X><Y>190</Y>
+					<Label><X>-25</X><Y>-20</Y></Label>
+					<PublicFlag>false</PublicFlag>
+					<PresentationFlag>true</PresentationFlag>
+					<ShowLabel>true</ShowLabel>
+					<ActiveObjectClass>
+						<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+						<ClassName><![CDATA[SelectOutput]]></ClassName>
+					</ActiveObjectClass>
+					<GenericParameterSubstitute>
+						<GenericParameterSubstituteReference>
+							<PackageName><![CDATA[com.anylogic.libraries.processmodeling]]></PackageName>
+							<ClassName><![CDATA[SelectOutput]]></ClassName>
+							<ItemName><![CDATA[1412336242931]]></ItemName>
+						</GenericParameterSubstituteReference>
+					</GenericParameterSubstitute>
+					<Parameters>
+						<Parameter>
+							<Name><![CDATA[conditionIsProbabilistic]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[false]]></Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[condition]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[agent.changed_queue_times > 0]]></Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[probability]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onAtEnter]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[choiceIsVolatile]]></Name>
+							<Value Class="CodeValue">
+								<Code><![CDATA[true]]></Code>
+							</Value>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onEnter]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onExitTrue]]></Name>
+						</Parameter>
+						<Parameter>
+							<Name><![CDATA[onExitFalse]]></Name>
+						</Parameter>
+					</Parameters>
+					<ReplicationFlag>false</ReplicationFlag>
+					<Replication Class="CodeValue">
+						<Code><![CDATA[100]]></Code>
+					</Replication>
+					<CollectionType>ARRAY_LIST_BASED</CollectionType>
+					<InitialLocationType>XYZ</InitialLocationType>
+					<ColumnCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</ColumnCode>
+					<RowCode Class="CodeValue">
+						<Code><![CDATA[0]]></Code>
+					</RowCode>
+					<LocationNameCode Class="CodeValue">
+						<Code><![CDATA[""]]></Code>
+					</LocationNameCode>
+					<InitializationType>SPECIFIED_NUMBER</InitializationType>
+					<InitializationDatabaseTableQuery>
+						<Id>1796070333131</Id>
 						<TableReference>
 						</TableReference>
 					</InitializationDatabaseTableQuery>
@@ -8136,6 +8664,9 @@ if (!agent.is_changed_queue){
 				</Parameter>
 				<Parameter>
 					<ParameterName><![CDATA[TotalParticipants]]></ParameterName>
+				</Parameter>
+				<Parameter>
+					<ParameterName><![CDATA[MinWaitTime]]></ParameterName>
 				</Parameter>
 			</Parameters>
 			<PresentationProperties>
